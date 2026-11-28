@@ -1,0 +1,11 @@
+[LuaFiles]
+Script/Blueprint/bp_room.lua
+Script/Blueprint/UGCGameMode.lua
+Script/Blueprint/UGCGameState.lua
+Script/Blueprint/UGCPlayerPawn.lua
+Script/Common/ue_enum_custom.lua
+Script/GameAttribute/game_attribute_type.lua
+Script/gamemode/Action_PlayerLeave.lua
+Script/gamemode/Action_SendEvent.lua
+[AssetRoots]
+../../../ShadowTrackerExtra/UGCProjects/Test/Asset|/Test/Asset
