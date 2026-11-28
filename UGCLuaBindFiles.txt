@@ -1,4 +1,5 @@
 [LuaFiles]
+Script/Blueprint/bp_ball.lua
 Script/Blueprint/bp_room.lua
 Script/Blueprint/UGCGameMode.lua
 Script/Blueprint/UGCGameState.lua
