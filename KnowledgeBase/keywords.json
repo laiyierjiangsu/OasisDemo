@@ -1,0 +1,19 @@
+{
+  "description": "人工维护的检索扩展词，不是官方结论；只扩展标题和路径匹配，不代表检索过正文。",
+  "groups": [
+    ["UI", "界面", "控件", "UMG", "Widget", "WidgetLayout", "UserWidget", "UGCWidgetUtility"],
+    ["调试", "日志", "报错", "Debug", "Log", "Print", "UGCDebugSystem"],
+    ["同步", "网络", "RPC", "复制", "Replicate", "Remote", "服务端", "客户端"],
+    ["事件", "委托", "回调", "Event", "Delegate", "Callback"],
+    ["玩家", "角色", "Player", "Pawn", "Character"],
+    ["存档", "保存", "持久化", "Save", "Archive"],
+    ["定时器", "计时", "Timer"],
+    ["生成", "创建", "Spawn", "Create"],
+    ["销毁", "删除", "Destroy", "Remove"],
+    ["物品", "道具", "背包", "Item", "Inventory"],
+    ["技能", "技能系统", "Skill", "Ability"],
+    ["碰撞", "重叠", "Overlap", "Collision", "Trace"],
+    ["脚本", "Lua", "热重载", "HotReload"],
+    ["版本", "更新", "Release Notes"]
+  ]
+}
