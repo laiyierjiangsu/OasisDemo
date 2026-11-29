@@ -2,6 +2,7 @@
 ---@field Sphere UStaticMeshComponent
 ---@field DefaultSceneRoot USceneComponent
 --Edit Below--
+local UGCLog = UGCGameSystem.UGCRequire("Script.Common.UGCLog")
 ---@type bp_ball_C
 local bp_ball = {}
 
@@ -16,14 +17,14 @@ local function callRenderingMethod(mesh, method, ...)
         mesh[method](mesh, ...)
     elseif not warnedMethods[method] then
         warnedMethods[method] = true
-        ugcprint("[Ball] Rendering method unavailable: " .. method)
+        UGCLog.Log("[Ball] Rendering method unavailable:", method)
     end
 end
 
 function bp_ball:ConfigureVisibility()
     local mesh = self.Sphere
     if not UGCObjectUtility.IsObjectValid(mesh) then
-        ugcprint("[Ball] Missing Sphere component")
+        UGCLog.LogError("[Ball] Missing Sphere component")
         return
     end
     -- 0 = 不按最大距离剔除；第二个参数为本编辑器的 EnableIncrease。

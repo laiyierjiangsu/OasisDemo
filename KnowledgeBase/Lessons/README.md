@@ -13,6 +13,8 @@ python -B KnowledgeBase/oasis.py search 屏幕调试 --category project
 
 ## 现有记录
 
+- [客户端调试管理器创建失败](client-manager-create.md)：已发现线程上下文警告和历史无会话记录，根因及修复待确认。
+- [UGCLog 文件日志工具](ugclog.md)：已集成并迁移现有日志，独立 Lua 5.1 检查通过，待引擎验证。
 - [WidgetLayout 的创建与显示](widgetlayout-creation.md)：已有项目约束，本次未复测原始故障。
 - [屏幕调试文字的统一入口](screen-debug-output.md)：已有项目约束，当前代码可核对，本次未进行引擎运行验证。
 
@@ -26,3 +28,5 @@ python -B KnowledgeBase/oasis.py search 屏幕调试 --category project
 6. 版本升级或后续证据推翻结论时，更新适用范围、状态与变更记录，保留结论变化的原因。
 
 后续开发任务默认在问题解决后评估是否值得沉淀，有复用价值就创建或更新条目，并在任务交付时说明；不必等用户再次提醒。未完成的排查只在确有复用价值时记录为待确认，不把猜测写成修复结论。
+
+- [EmmyLua 连接被拒绝](emmylua-connection-refused.md)：配置、监听端口和启动时序已核对，最终 IDE 连接待确认。

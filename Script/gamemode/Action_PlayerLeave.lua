@@ -1,4 +1,5 @@
-﻿local Action_PlayerLeave = {
+﻿local UGCLog = UGCGameSystem.UGCRequire("Script.Common.UGCLog")
+local Action_PlayerLeave = {
     -- 可配置参数定义，参数将显示在Action配置面板
     -- 例：
     -- MyIntParameter = 0
@@ -7,7 +8,7 @@
 
 -- 触发器激活时，将执行Action的Execute
 function Action_PlayerLeave:Execute(...)
-    ugcprint(string.format("[Action_PlayerLeave] Start settlement %d", self.PlayerKey));
+    UGCLog.Log("[Action_PlayerLeave] Start settlement", self.PlayerKey);
     UGCGameSystem.SendPlayerSettlement(self.PlayerKey);
     return true
 end

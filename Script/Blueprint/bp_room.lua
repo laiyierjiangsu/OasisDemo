@@ -9,6 +9,7 @@
 ---@field Floor UStaticMeshComponent
 ---@field DefaultSceneRoot USceneComponent
 --Edit Below--
+local UGCLog = UGCGameSystem.UGCRequire("Script.Common.UGCLog")
 ---@type bp_room_C
 local bp_room = {}
 
@@ -85,7 +86,7 @@ function bp_room:GenerateRoomSpheres()
     if settings.Diameter <= 0 or settings.BaseDiameter <= 0 or settings.HorizontalSpacing <= settings.Diameter
         or settings.VerticalSpacing <= settings.Diameter or settings.WallPadding < 0
         or settings.AisleWidth < 0 or settings.MaxCount < 1 then
-        ugcprint("[Room] Invalid sphere settings; generation skipped")
+        UGCLog.LogError("[Room] Invalid sphere settings; generation skipped")
         return
     end
 
@@ -94,7 +95,7 @@ function bp_room:GenerateRoomSpheres()
     local floor, roof = cubeBounds(self.Floor), cubeBounds(self.Roof)
     local door = cubeBounds(self.DoorTop)
     if not (left and right and front and back and floor and roof and door) then
-        ugcprint("[Room] Missing/rotated Cube components; check walls, Floor, Roof and DoorTop")
+        UGCLog.LogError("[Room] Missing/rotated Cube components; check walls, Floor, Roof and DoorTop")
         return
     end
 
@@ -102,20 +103,20 @@ function bp_room:GenerateRoomSpheres()
     local minX, maxX = betweenComponents(left, right, "X")
     local minY, maxY = betweenComponents(front, back, "Y")
     local minZ, maxZ = betweenComponents(floor, roof, "Z")
-    ugcprint(string.format("[Room] Interior bounds cm: X=%.1f..%.1f Y=%.1f..%.1f Z=%.1f..%.1f",
-        minX, maxX, minY, maxY, minZ, maxZ))
+    UGCLog.Log("[Room] Interior bounds cm:",
+        {MinX = minX, MaxX = maxX, MinY = minY, MaxY = maxY, MinZ = minZ, MaxZ = maxZ})
     minX, maxX = minX + inset, maxX - inset
     minY, maxY = minY + inset, maxY - inset
     minZ, maxZ = minZ + inset, maxZ - inset
     if minX > maxX or minY > maxY or minZ > maxZ then
-        ugcprint("[Room] Room is too small for these sphere settings")
+        UGCLog.LogError("[Room] Room is too small for these sphere settings")
         return
     end
 
     local classPath = UGCGameSystem.GetUGCResourcesFullPath(settings.ClassPath)
     local actorClass = UGCObjectUtility.LoadClass(classPath)
     if not UGCObjectUtility.IsObjectValid(actorClass) then
-        ugcprint("[Room] Cannot load ball blueprint: " .. tostring(classPath))
+        UGCLog.LogError("[Room] Cannot load ball blueprint:", classPath)
         return
     end
 
@@ -137,7 +138,7 @@ function bp_room:GenerateRoomSpheres()
             for iy = 0, countY - 1 do
                 for iz = 0, countZ - 1 do
                     if count >= settings.MaxCount then
-                        ugcprint("[Room] Sphere count reached MaxCount; generation stopped")
+                        UGCLog.Log("[Room] Sphere count reached MaxCount; generation stopped")
                         return
                     end
                     local localPosition = {X = x, Y = startY + iy * settings.HorizontalSpacing,
@@ -146,7 +147,7 @@ function bp_room:GenerateRoomSpheres()
                     local actor = UGCActorComponentUtility.SpawnActor(
                         self, actorClass, worldPosition, roomRotation, sphereScale, self)
                     if not UGCObjectUtility.IsObjectValid(actor) then
-                        ugcprint("[Room] Sphere actor spawn failed")
+                        UGCLog.LogError("[Room] Sphere actor spawn failed")
                         return
                     end
                     -- bp_ball 的根节点是 DefaultSceneRoot，实际网格是 Sphere。
@@ -154,34 +155,33 @@ function bp_room:GenerateRoomSpheres()
                     local mesh = actor.Sphere
                     if not UGCObjectUtility.IsObjectValid(mesh) then
                         UGCActorComponentUtility.DestroyActor(actor)
-                        ugcprint("[Room] bp_ball needs a Static Mesh component named Sphere")
+                        UGCLog.LogError("[Room] bp_ball needs a Static Mesh component named Sphere")
                         return
                     end
                     if actor.ConfigureVisibility then
                         actor:ConfigureVisibility()
                     else
                         UGCActorComponentUtility.DestroyActor(actor)
-                        ugcprint("[Room] bp_ball.lua is not bound; compile and save bp_ball")
+                        UGCLog.LogError("[Room] bp_ball.lua is not bound; compile and save bp_ball")
                         return
                     end
                     count = count + 1
                     self._RoomSpheres[count] = actor
                     if count == 1 then
-                        ugcprint(string.format("[Room] bp_ball render settings: MaxDrawDistance=%s, CullingScreenSize=%s, BoundsScale=%s",
-                            tostring(mesh.CachedMaxDrawDistance), tostring(mesh.CullingScreenSize),
-                            tostring(mesh:GetBoundsScale())))
+                        UGCLog.Log("[Room] bp_ball render settings:", "MaxDrawDistance", mesh.CachedMaxDrawDistance,
+                            "CullingScreenSize", mesh.CullingScreenSize, "BoundsScale", mesh:GetBoundsScale())
                     end
                 end
             end
         end
     end
-    ugcprint(string.format("[Room] Created %d bp_ball instances on client", count))
+    UGCLog.Log("[Room] Created bp_ball instances on client:", count)
 end
  
 
 function bp_room:ReceiveBeginPlay()
     bp_room.SuperClass.ReceiveBeginPlay(self)
-    ugcprint("[Room] BeginPlay: room script is running")
+    UGCLog.Log("[Room] BeginPlay: room script is running")
     self:GenerateRoomSpheres()
 end
 

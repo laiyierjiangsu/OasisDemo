@@ -1,6 +1,7 @@
 ---@class UGCGameState_C:BP_UGCGameState_C
 --Edit Below--
 UGCGameSystem.UGCRequire('Script.Common.ue_enum_custom')
+local UGCLog = UGCGameSystem.UGCRequire("Script.Common.UGCLog")
 local UGCGameState = {};
 
 local BALL_CLASS_PATH = "Asset/Blueprint/bp_ball.bp_ball_C"
@@ -55,7 +56,7 @@ function UGCGameState:UpdateBallCount()
         for _ = 1, BALL_COUNT_TOP_PADDING do
             UGCDebugSystem.PrintToScreen(" ", { A = 1, B = 1, G = 1, R = 1 }, 3600)
         end
-        ugcprint("[BallCount] Updated: " .. tostring(count))
+        UGCLog.Log("[BallCount] Updated:", count)
     end
 end
 
@@ -67,7 +68,7 @@ function UGCGameState:StartBallCountDisplay()
     local classPath = UGCGameSystem.GetUGCResourcesFullPath(BALL_CLASS_PATH)
     self._BallClass = UGCObjectUtility.LoadClass(classPath)
     if not UGCObjectUtility.IsObjectValid(self._BallClass) then
-        ugcprint("[BallCount] Cannot load bp_ball: " .. classPath)
+        UGCLog.LogError("[BallCount] Cannot load bp_ball:", classPath)
         return true -- 资源错误不循环重试刷日志
     end
 
@@ -77,7 +78,7 @@ function UGCGameState:StartBallCountDisplay()
     self._BallCountTimer, self._BallCountDelegate = UGCGameSystem.SetTimer(self, function()
         self:UpdateBallCount()
     end, BALL_COUNT_INTERVAL, true)
-    ugcprint("[BallCount] On-screen count started")
+    UGCLog.Log("[BallCount] On-screen count started")
     return true
 end
 
@@ -102,7 +103,7 @@ function UGCGameState:ReceiveBeginPlay()
                 self:StopBallCountStartupTimer()
             elseif attempts >= 120 then
                 self:StopBallCountStartupTimer()
-                ugcprint("[BallCount] Timed out waiting for local player controller")
+                UGCLog.LogError("[BallCount] Timed out waiting for local player controller")
             end
         end, 0.5, true)
     end

@@ -20,7 +20,8 @@
 
 ## 本项目注意事项
 
-- 调试信息统一由 `Script/Blueprint/UGCGameState.lua` 通过 `UGCDebugSystem.PrintToScreen` 输出，不再引入 UMG / WidgetLayout 调试面板。
+- 文件日志统一通过 `local UGCLog = UGCGameSystem.UGCRequire("Script.Common.UGCLog")` 引入，普通诊断用 `UGCLog.Log(...)`，错误用 `UGCLog.LogError(...)`；支持多参数，不需要先拼接字符串。普通日志受 `UGC_DEV_LOG` 和 `bEnableUGCDebugLog` 控制，错误日志不受这两个开关控制。
+- 屏幕调试信息统一由 `Script/Blueprint/UGCGameState.lua` 通过 `UGCDebugSystem.PrintToScreen` 输出，不再引入 UMG / WidgetLayout 调试面板。
 - 需要临时增加显示项时，优先复用屏幕调试文字；不要为此新建或实例化 WidgetLayout 资源。
 
 ## 官方文档知识库优先检索
