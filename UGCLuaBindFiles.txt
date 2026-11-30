@@ -10,4 +10,4 @@ Script/GameAttribute/game_attribute_type.lua
 Script/gamemode/Action_PlayerLeave.lua
 Script/gamemode/Action_SendEvent.lua
 [AssetRoots]
-../../../ShadowTrackerExtra/UGCProjects/Test/Asset|/Test/Asset
+../../../ShadowTrackerExtra/UGCProjects/OasisDemo/Asset|/OasisDemo/Asset

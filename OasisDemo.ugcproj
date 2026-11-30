@@ -1,17 +1,17 @@
 [Root]
-ProjectDisplayName=Test
-ProjectDescription=Test
+ProjectDisplayName=OasisDemo
+ProjectDescription=OasisDemo
 SourceTemplateDisplayName=
 DataTableRootDir=
-ProjectName=Test
-ProjectTrueName=3F692EFF21FAE53B50C8B882D6DAE63DEF0EA36A714C84A702581FF9E16DD290
-ProjectShortPath=/Test/
-StartMapName=/Test/UGCmap
+ProjectName=OasisDemo
+ProjectTrueName=4A8C64B5CF2BC84CC51429CF3C9B55A1D6F4932EA7C050F66404F54C34154368
+ProjectShortPath=/OasisDemo/
+StartMapName=/OasisDemo/UGCmap
 MapMode=0
 bIsBigWorld=0
-Version=1.39.13.16226
+Version=1.39.13.16229
 UpdateVersion=10
-GameModePath=/Test/Asset/Blueprint/UGCGameMode.UGCGameMode_C
+GameModePath=/OasisDemo/Asset/Blueprint/UGCGameMode.UGCGameMode_C
 
 [FeatureFlags]
 bOpenItemEditorV1=0
